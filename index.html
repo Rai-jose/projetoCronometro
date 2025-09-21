@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Cronometro</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1>0</h1>
+        <div class="buttons">
+            <button id="startBtn" onclick="start()">Start</button>
+            <button id="stopBtn" onclick="stop()">Stop</button>
+            <button id="resetBtn" onclick="reset()">Reset</button>
+        </div>
+    </div>
+</body>
+
+<script>
+    let number = 0
+    let counter
+    let h1 = document.querySelector("h1")
+
+    function start() {
+        // Previne múltiplos intervalos
+        if (counter) return;
+
+        counter = setInterval(function () {
+            number++
+            h1.innerText = number
+        }, 1000)
+    }
+
+    function stop() {
+        clearInterval(counter)
+        counter = null;
+    }
+
+    function reset() {
+        clearInterval(counter);
+        counter = null;
+        number = 0;
+        h1.innerText = number;
+    }
+</script>
+
+</html>
+
+<!-- UM DOS 3 JEITOS DE USAR O setTimeout -->
+<!-- <script>
+    setTimeout(() => {
+        //executa o que estiver aqui
+    }, timeout);
+
+    setTimeout(function() {
+        //executa o que estiver aqui
+    }, timeout);
+
+
+    function myFuncion(){
+        //executa o que estiver aqui
+    }
+    setTimeout(myFuncion, timeout);
+</script> -->
